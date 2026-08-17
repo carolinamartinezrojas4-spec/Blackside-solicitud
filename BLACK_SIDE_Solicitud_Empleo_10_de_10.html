@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BLACK SIDE | Solicitud de Empleo</title>
+<style>
+  :root{
+    --bg:#070707;
+    --panel:#101010;
+    --panel2:#151515;
+    --text:#f5f1e8;
+    --muted:#aaa39a;
+    --gold:#d8b46a;
+    --gold2:#f3d58d;
+    --line:rgba(216,180,106,.28);
+    --ok:#d8b46a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:
+    radial-gradient(circle at 50% -10%, rgba(216,180,106,.12), transparent 35%),
+    linear-gradient(180deg,#050505,#0a0a0a 55%,#050505);
+    color:var(--text);font-family:Inter,Arial,Helvetica,sans-serif;min-height:100%}
+  body{min-height:100vh;overflow-x:hidden}
+  .wrap{width:min(92vw,760px);margin:0 auto;padding:28px 0 60px}
+  .brand{
+    text-align:center;
+    margin:8px 0 24px;
+    animation:brandIn .9s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes brandIn{
+    from{opacity:0;transform:translateY(-14px) scale(.98);filter:blur(4px)}
+    to{opacity:1;transform:none;filter:none}
+  }
+  .logo{
+    display:inline-block;
+    position:relative;
+    font-family:Georgia,'Times New Roman',serif;
+    font-size:clamp(36px,8.6vw,68px);
+    letter-spacing:.18em;
+    padding-left:.18em;
+    color:#fff9eb;
+    text-shadow:
+      0 0 5px rgba(243,213,141,.45),
+      0 0 14px rgba(216,180,106,.28),
+      0 0 30px rgba(216,180,106,.12);
+  }
+  .logo:after{
+    content:"";display:block;width:58%;height:1px;margin:12px auto 0;
+    background:linear-gradient(90deg,transparent,var(--gold2),transparent);
+    box-shadow:0 0 10px rgba(216,180,106,.45)
+  }
+  .tag{
+    margin-top:7px;color:var(--gold);font-size:12px;letter-spacing:.32em;text-transform:uppercase
+  }
+  .card{
+    position:relative;
+    background:linear-gradient(180deg,rgba(20,20,20,.96),rgba(11,11,11,.98));
+    border:1px solid var(--line);
+    border-radius:24px;
+    padding:clamp(22px,5vw,42px);
+    box-shadow:
+      0 24px 70px rgba(0,0,0,.5),
+      inset 0 0 28px rgba(216,180,106,.025),
+      0 0 22px rgba(216,180,106,.05);
+    overflow:hidden;
+  }
+  .card:before{
+    content:"";position:absolute;inset:0;border-radius:24px;pointer-events:none;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.015)
+  }
+  #welcome:after{
+    content:"";position:absolute;top:-60%;left:-30%;width:30%;height:220%;
+    background:linear-gradient(90deg,transparent,rgba(243,213,141,.05),transparent);
+    transform:rotate(18deg);animation:shimmer 5.5s ease-in-out infinite;pointer-events:none
+  }
+  @keyframes shimmer{
+    0%,60%{left:-40%;opacity:0}
+    72%{opacity:1}
+    100%{left:120%;opacity:0}
+  }
+  h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:500}
+  h1{font-size:clamp(28px,6vw,44px);margin:0 0 10px;text-align:center}
+  h2{font-size:clamp(24px,5vw,36px);margin:0 0 14px}
+  p{line-height:1.6}
+  .intro{text-align:center;color:#d8d2c8;margin:0 auto 24px;max-width:560px}
+  .led-btn{
+    width:100%;border:1px solid rgba(216,180,106,.75);
+    background:linear-gradient(180deg,#17140e,#0d0c09);
+    color:#fff7e8;border-radius:14px;padding:16px 20px;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;cursor:pointer;
+    box-shadow:0 0 9px rgba(216,180,106,.24), inset 0 0 14px rgba(216,180,106,.06);
+    transition:.22s ease;
+  }
+  .led-btn:hover,.led-btn:active{transform:translateY(-1px);box-shadow:0 0 16px rgba(216,180,106,.38), inset 0 0 18px rgba(216,180,106,.09)}
+  .ghost-btn{
+    border:1px solid #303030;background:#111;color:#d8d2c8;border-radius:12px;padding:13px 16px;cursor:pointer
+  }
+  .progress-wrap{margin-bottom:26px}
+  .progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:8px}
+  .bar{height:5px;background:#262626;border-radius:99px;overflow:hidden}
+  .bar > div{height:100%;width:0;background:linear-gradient(90deg,#9b7839,#f1d487);box-shadow:0 0 8px rgba(216,180,106,.65);transition:width .4s ease}
+  .question{display:none}
+  .question.active{display:block;animation:questionIn .48s cubic-bezier(.2,.8,.2,1)}
+  @keyframes questionIn{
+    from{opacity:0;transform:translateX(14px) translateY(6px);filter:blur(2px)}
+    to{opacity:1;transform:none;filter:none}
+  }
+  .qnum{color:var(--gold);font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px}
+  label{display:block;margin-bottom:10px;color:#f3eee5}
+  input, textarea, select{
+    width:100%;background:#0c0c0c;border:1px solid #333;color:#fff;
+    border-radius:13px;padding:15px 16px;font-size:16px;outline:none;
+    transition:border .2s, box-shadow .2s
+  }
+  input:focus,textarea:focus,select:focus{border-color:#9e824d;box-shadow:0 0 0 3px rgba(216,180,106,.08)}
+  textarea{min-height:120px;resize:vertical}
+  .options{display:grid;gap:10px;margin-top:14px}
+  .option{
+    text-align:left;background:#0e0e0e;border:1px solid #2b2b2b;color:#eee;
+    padding:14px 16px;border-radius:13px;cursor:pointer;transition:.2s
+  }
+  .option:hover,.option.selected{border-color:#a4864d;background:#15130f;box-shadow:0 0 10px rgba(216,180,106,.08)}
+  .nav{display:flex;gap:10px;margin-top:24px}
+  .nav .led-btn{flex:1}.nav .ghost-btn{width:130px}
+  .sound{
+    position:fixed;right:16px;top:16px;z-index:50;
+    border:1px solid #343434;background:rgba(10,10,10,.78);backdrop-filter:blur(8px);
+    color:#e8e1d5;border-radius:99px;padding:9px 12px;font-size:12px;cursor:pointer
+  }
+  .hidden{display:none!important}
+  .final{text-align:center}
+  .final.showcase{animation:finalIn .65s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes finalIn{
+    from{opacity:0;transform:scale(.97) translateY(10px);filter:blur(3px)}
+    to{opacity:1;transform:none;filter:none}
+  }
+  .check{
+    width:84px;height:84px;margin:4px auto 18px;border-radius:50%;
+    border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold2);
+    font-size:38px;
+    box-shadow:0 0 18px rgba(216,180,106,.22), inset 0 0 18px rgba(216,180,106,.08);
+    animation:pulseCheck 1.7s ease-in-out infinite;
+  }
+  @keyframes pulseCheck{
+    0%,100%{transform:scale(1);box-shadow:0 0 18px rgba(216,180,106,.20), inset 0 0 18px rgba(216,180,106,.08)}
+    50%{transform:scale(1.035);box-shadow:0 0 28px rgba(216,180,106,.34), inset 0 0 22px rgba(216,180,106,.10)}
+  }
+  .final-badge{
+    display:inline-block;margin-bottom:12px;padding:7px 12px;border:1px solid #3b3425;border-radius:99px;
+    color:var(--gold2);font-size:11px;letter-spacing:.18em;text-transform:uppercase;background:#0d0c09
+  }
+  .small{color:var(--muted);font-size:13px}
+  .privacy{
+    margin-top:22px;padding-top:18px;border-top:1px solid #242424;color:#8f8a82;font-size:12px;line-height:1.55
+  }
+  .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:100}
+  .piece{position:absolute;top:-20px;width:8px;height:14px;opacity:.95;animation:fall linear forwards}
+  @keyframes fall{to{transform:translate3d(var(--x),110vh,0) rotate(900deg);opacity:.85}}
+  .review{
+    text-align:left;background:#0b0b0b;border:1px solid #272727;border-radius:14px;padding:14px 16px;
+    max-height:240px;overflow:auto;margin:18px 0;color:#d8d2c8;font-size:13px;line-height:1.55
+  }
+  .required{color:var(--gold)}
+  @media(max-width:540px){
+    .wrap{padding-top:18px}
+    .card{border-radius:18px}
+    .nav{flex-direction:column-reverse}
+    .nav .ghost-btn{width:100%}
+  }
+</style>
+</head>
+<body>
+<button id="soundToggle" class="sound">🔊 Sonido: activado</button>
+<div class="confetti" id="confetti"></div>
+
+<main class="wrap">
+  <div class="brand">
+    <div class="logo">BLACK SIDE</div>
+    <div class="tag">Ropa para caballero</div>
+  </div>
+
+  <section class="card" id="welcome">
+    <h1>Bienvenida a nuestro proceso de selección</h1>
+    <p class="intro">
+      Queremos conocerte un poco mejor. Esta solicitud toma aproximadamente 5 minutos.
+      Responde con sinceridad y cuéntanos por qué te gustaría formar parte de BLACK SIDE.
+    </p>
+    <button class="led-btn" id="startBtn">Comenzar solicitud</button>
+    <div class="privacy">
+      Tus respuestas se utilizarán únicamente para evaluar tu candidatura a la vacante.
+      Al finalizar podrás enviar tu solicitud directamente por WhatsApp a BLACK SIDE.
+    </div>
+  </section>
+
+  <section class="card hidden" id="formCard">
+    <div class="progress-wrap">
+      <div class="progress-meta"><span id="progressText">Pregunta 1 de 14</span><span id="progressPct">7%</span></div>
+      <div class="bar"><div id="barFill"></div></div>
+    </div>
+
+    <form id="jobForm">
+      <div class="question active" data-key="nombre" data-label="Nombre completo">
+        <div class="qnum">Pregunta 1</div>
+        <h2>¿Cuál es tu nombre completo?</h2>
+        <input name="nombre" autocomplete="name" placeholder="Escribe tu nombre y apellidos" required />
+      </div>
+
+      <div class="question" data-key="edad" data-label="Edad">
+        <div class="qnum">Pregunta 2</div>
+        <h2>¿Qué edad tienes?</h2>
+        <input name="edad" type="number" min="18" max="80" inputmode="numeric" placeholder="Ej. 24" required />
+        <p class="small">La vacante es para personas mayores de edad.</p>
+      </div>
+
+      <div class="question" data-key="telefono" data-label="Teléfono">
+        <div class="qnum">Pregunta 3</div>
+        <h2>¿Cuál es tu número de teléfono?</h2>
+        <input name="telefono" type="tel" autocomplete="tel" placeholder="Ej. 33 1234 5678" required />
+      </div>
+
+      <div class="question" data-key="zona" data-label="Colonia o zona donde vive">
+        <div class="qnum">Pregunta 4</div>
+        <h2>¿En qué colonia o zona vives?</h2>
+        <input name="zona" placeholder="No necesitamos tu domicilio exacto" required />
+      </div>
+
+      <div class="question" data-key="experiencia" data-label="Experiencia en ventas">
+        <div class="qnum">Pregunta 5</div>
+        <h2>¿Tienes experiencia en ventas?</h2>
+        <div class="options">
+          <button type="button" class="option" data-value="Sí, más de 1 año">Sí, más de 1 año</button>
+          <button type="button" class="option" data-value="Sí, menos de 1 año">Sí, menos de 1 año</button>
+          <button type="button" class="option" data-value="Poca experiencia">Poca experiencia</button>
+          <button type="button" class="option" data-value="No, pero quiero aprender">No, pero quiero aprender</button>
+        </div>
+        <input type="hidden" name="experiencia" required />
+      </div>
+
+      <div class="question" data-key="trabajos" data-label="Trabajos anteriores">
+        <div class="qnum">Pregunta 6</div>
+        <h2>¿En qué has trabajado anteriormente?</h2>
+        <textarea name="trabajos" placeholder="Cuéntanos empresa, puesto y tiempo aproximado" required></textarea>
+      </div>
+
+      <div class="question" data-key="salida" data-label="Motivo de salida del último empleo">
+        <div class="qnum">Pregunta 7</div>
+        <h2>¿Por qué terminó tu último trabajo?</h2>
+        <textarea name="salida" placeholder="Explícanos brevemente" required></textarea>
+      </div>
+
+      <div class="question" data-key="redes" data-label="Manejo de redes sociales">
+        <div class="qnum">Pregunta 8</div>
+        <h2>¿Qué tan cómoda te sientes usando redes sociales para un negocio?</h2>
+        <div class="options">
+          <button type="button" class="option" data-value="Muy cómoda; sé publicar, responder mensajes y crear contenido">Muy cómoda; sé publicar, responder mensajes y crear contenido</button>
+          <button type="button" class="option" data-value="Cómoda; manejo Instagram, Facebook o TikTok">Cómoda; manejo Instagram, Facebook o TikTok</button>
+          <button type="button" class="option" data-value="Básico; puedo aprender rápido">Básico; puedo aprender rápido</button>
+          <button type="button" class="option" data-value="Casi no las uso">Casi no las uso</button>
+        </div>
+        <input type="hidden" name="redes" required />
+      </div>
+
+      <div class="question" data-key="cliente" data-label="Atención a cliente molesto">
+        <div class="qnum">Pregunta 9</div>
+        <h2>Un cliente llega molesto. ¿Qué harías?</h2>
+        <textarea name="cliente" placeholder="Queremos conocer tu manera de resolver situaciones" required></textarea>
+      </div>
+
+      <div class="question" data-key="organizacion" data-label="Organización">
+        <div class="qnum">Pregunta 10</div>
+        <h2>¿Cómo te organizas cuando hay varias tareas al mismo tiempo?</h2>
+        <textarea name="organizacion" placeholder="Ventas, acomodo, mensajes, limpieza, inventario…" required></textarea>
+      </div>
+
+      <div class="question" data-key="horario" data-label="Disponibilidad de horario">
+        <div class="qnum">Pregunta 11</div>
+        <h2>¿Qué disponibilidad de horario tienes?</h2>
+        <textarea name="horario" placeholder="Días y horarios en los que puedes trabajar" required></textarea>
+      </div>
+
+      <div class="question" data-key="blackside" data-label="Por qué quiere trabajar en BLACK SIDE">
+        <div class="qnum">Pregunta 12</div>
+        <h2>¿Por qué te gustaría trabajar en BLACK SIDE?</h2>
+        <textarea name="blackside" placeholder="Cuéntanos qué te llamó la atención de la vacante" required></textarea>
+      </div>
+
+      <div class="question" data-key="permanencia" data-label="Qué busca para permanecer en un trabajo">
+        <div class="qnum">Pregunta 13</div>
+        <h2>¿Qué buscas en un trabajo para permanecer a largo plazo?</h2>
+        <textarea name="permanencia" placeholder="Ambiente, crecimiento, estabilidad, aprendizaje…" required></textarea>
+      </div>
+
+      <div class="question" data-key="extra" data-label="Algo más que quiera agregar">
+        <div class="qnum">Pregunta 14</div>
+        <h2>¿Te gustaría agregar algo más sobre ti?</h2>
+        <textarea name="extra" placeholder="Opcional: habilidades, fortalezas o algo que quieras que sepamos"></textarea>
+      </div>
+
+      <div class="nav">
+        <button type="button" class="ghost-btn" id="backBtn">Atrás</button>
+        <button type="button" class="led-btn" id="nextBtn">Continuar</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card hidden final" id="finalCard">
+    <div class="final-badge">Proceso completado</div>
+    <div class="check">✓</div>
+    <h1>¡Felicidades!</h1>
+    <p class="intro">
+      Tu solicitud está lista. Gracias por tu interés en formar parte de BLACK SIDE.
+      Revisa tus respuestas y envíalas por WhatsApp para que podamos recibirlas.
+    </p>
+    <div class="review" id="review"></div>
+    <button class="led-btn" id="sendWhatsapp">Enviar solicitud por WhatsApp</button>
+    <p class="small" style="margin-top:14px">Al tocar el botón se abrirá WhatsApp con tus respuestas listas para enviar.</p>
+  </section>
+</main>
+
+<script>
+const qs = s => document.querySelector(s);
+const qsa = s => [...document.querySelectorAll(s)];
+let soundOn = true;
+let current = 0;
+const questions = qsa('.question');
+const total = questions.length;
+
+function chime(){
+  if(!soundOn) return;
+  try{
+    const ctx = new (window.AudioContext||window.webkitAudioContext)();
+    const now = ctx.currentTime;
+    [523.25,659.25,783.99].forEach((f,i)=>{
+      const o=ctx.createOscillator(), g=ctx.createGain();
+      o.type='sine'; o.frequency.value=f;
+      g.gain.setValueAtTime(0.0001,now);
+      g.gain.exponentialRampToValueAtTime(0.07,now+0.012+i*0.018);
+      g.gain.exponentialRampToValueAtTime(0.0001,now+0.26+i*0.03);
+      o.connect(g); g.connect(ctx.destination); o.start(now+i*0.02); o.stop(now+0.34+i*0.03);
+    });
+    setTimeout(()=>ctx.close(),500);
+  }catch(e){}
+}
+
+function updateProgress(){
+  const n=current+1, pct=Math.round(n/total*100);
+  qs('#progressText').textContent=`Pregunta ${n} de ${total}`;
+  qs('#progressPct').textContent=`${pct}%`;
+  qs('#barFill').style.width=`${pct}%`;
+  qs('#backBtn').style.visibility = current===0 ? 'hidden' : 'visible';
+  qs('#nextBtn').textContent = current===total-1 ? 'Terminar solicitud' : 'Continuar';
+}
+function showQuestion(i){
+  questions.forEach((q,idx)=>q.classList.toggle('active',idx===i));
+  current=i; updateProgress(); window.scrollTo({top:0,behavior:'smooth'});
+}
+function currentValid(){
+  const q=questions[current];
+  const req=q.querySelector('[required]');
+  if(!req) return true;
+  if(req.type==='hidden'){
+    if(!req.value){ q.querySelector('.options')?.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'translateX(0)'}],{duration:180}); return false; }
+  } else {
+    if(!req.checkValidity()){ req.reportValidity(); return false; }
+  }
+  return true;
+}
+qsa('.option').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const q=btn.closest('.question');
+    q.querySelectorAll('.option').forEach(b=>b.classList.remove('selected'));
+    btn.classList.add('selected');
+    q.querySelector('input[type=hidden]').value=btn.dataset.value;
+    chime();
+  });
+});
+qs('#soundToggle').addEventListener('click',()=>{
+  soundOn=!soundOn;
+  qs('#soundToggle').textContent=soundOn?'🔊 Sonido: activado':'🔇 Sonido: apagado';
+});
+qs('#startBtn').addEventListener('click',()=>{
+  chime(); qs('#welcome').classList.add('hidden'); qs('#formCard').classList.remove('hidden'); updateProgress();
+});
+qs('#backBtn').addEventListener('click',()=>{if(current>0){chime();showQuestion(current-1)}});
+qs('#nextBtn').addEventListener('click',()=>{
+  if(!currentValid()) return;
+  chime();
+  if(current<total-1) showQuestion(current+1);
+  else finish();
+});
+function collect(){
+  const fd=new FormData(qs('#jobForm')), out={};
+  questions.forEach(q=>{
+    const k=q.dataset.key, label=q.dataset.label;
+    out[k]={label,value:(fd.get(k)||'').toString().trim()};
+  });
+  return out;
+}
+function finish(){
+  const data=collect();
+  qs('#formCard').classList.add('hidden');
+  qs('#finalCard').classList.remove('hidden');
+  qs('#finalCard').classList.add('showcase');
+  qs('#review').innerHTML=Object.values(data).map(x=>`<div><strong style="color:#d8b46a">${escapeHtml(x.label)}:</strong><br>${escapeHtml(x.value||'—')}</div><br>`).join('');
+  confetti();
+}
+function escapeHtml(str){return str.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+function confetti(){
+  const c=qs('#confetti'); c.innerHTML='';
+  const colors=['#d8b46a','#f4dfac','#ffffff','#b79352'];
+  for(let i=0;i<90;i++){
+    const p=document.createElement('span'); p.className='piece';
+    p.style.left=Math.random()*100+'vw';
+    p.style.background=colors[Math.floor(Math.random()*colors.length)];
+    p.style.animationDuration=(2.8+Math.random()*2.5)+'s';
+    p.style.animationDelay=(Math.random()*.7)+'s';
+    p.style.setProperty('--x',(Math.random()*180-90)+'px');
+    p.style.transform=`rotate(${Math.random()*360}deg)`;
+    c.appendChild(p);
+  }
+  setTimeout(()=>c.innerHTML='',6000);
+}
+qs('#sendWhatsapp').addEventListener('click',()=>{
+  const data=collect();
+  const lines=[
+    '🖤 *SOLICITUD DE EMPLEO — BLACK SIDE*','',
+    ...Object.values(data).flatMap(x=>[`*${x.label}:*`,x.value||'—','']),
+    'Solicitud completada desde el formulario BLACK SIDE.'
+  ];
+  const phone='523330230513';
+  const url='https://wa.me/'+phone+'?text='+encodeURIComponent(lines.join('\n'));
+  window.open(url,'_blank');
+});
+updateProgress();
+</script>
+</body>
+</html>
