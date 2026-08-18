@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLACK SIDE · Administrar</title>
+<style>
+:root{--g:#d8b46a;--bg:#070707;--p:#111;--t:#f3eee5;--m:#a69f94}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,rgba(216,180,106,.1),transparent 30%),var(--bg);color:var(--t);font-family:Arial,sans-serif}
+.wrap{width:min(94vw,980px);margin:auto;padding:28px 0 60px}
+.brand{text-align:center;font:500 clamp(34px,7vw,58px)/1 Georgia,serif;letter-spacing:.16em;margin:10px 0 26px;padding-left:.16em}
+.tag{text-align:center;color:var(--g);font-size:11px;letter-spacing:.25em;text-transform:uppercase;margin-top:-14px;margin-bottom:32px}
+.panel{background:linear-gradient(180deg,#141414,#0b0b0b);border:1px solid rgba(216,180,106,.22);border-radius:20px;padding:24px;box-shadow:0 24px 70px rgba(0,0,0,.4)}
+h1{font:500 30px/1.2 Georgia,serif;margin:0 0 8px}p{color:var(--m);line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:24px}
+.card{background:#0c0c0c;border:1px solid #272727;border-radius:16px;padding:20px}
+.card h3{margin:0 0 8px;font-size:17px}.card p{font-size:13px;margin:0}
+.btn{display:inline-block;margin-top:14px;padding:12px 14px;border-radius:10px;border:1px solid #393026;background:#151109;color:#f8edda;font-weight:700}
+.notice{margin-top:18px;padding:16px;border:1px solid #34302a;border-radius:14px;color:#c9c1b4;background:#0d0c0a}
+@media(max-width:650px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">BLACK SIDE</div>
+  <div class="tag">Panel de administración</div>
+  <section class="panel">
+    <h1>Catálogo privado</h1>
+    <p>Vista preparada para administrar la tienda. Antes de habilitar cambios reales se debe conectar un inicio de sesión seguro y almacenamiento para las imágenes.</p>
+    <div class="grid">
+      <div class="card"><h3>➕ Agregar prenda</h3><p>Nombre, categoría, precio, tallas y descripción.</p><span class="btn">Agregar</span></div>
+      <div class="card"><h3>📸 Fotos y carrusel</h3><p>Subir varias imágenes y ordenarlas.</p><span class="btn">Gestionar fotos</span></div>
+      <div class="card"><h3>✏️ Editar productos</h3><p>Cambiar precio, texto, tallas y disponibilidad.</p><span class="btn">Editar catálogo</span></div>
+      <div class="card"><h3>🗑️ Quitar prendas</h3><p>Ocultar o eliminar productos que ya no vendes.</p><span class="btn">Administrar stock</span></div>
+    </div>
+    <div class="notice"><strong>Importante:</strong> esta pantalla es una vista previa. No guarda cambios todavía porque sería inseguro hacerlo únicamente con GitHub Pages. La siguiente etapa es conectar autenticación y almacenamiento reales.</div>
+  </section>
+</div>
+</body></html>
